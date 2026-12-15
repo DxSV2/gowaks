@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gowaks Whitelist</title>
+<meta name="description" content="Gowaks: 2,222 pixel characters on Robinhood Chain. Free mint. Apply for the whitelist.">
+<meta property="og:title" content="Gowaks Whitelist">
+<meta property="og:description" content="2,222 pixel characters on Robinhood Chain. Free mint. Complete four quests on X and apply.">
+<meta property="og:image" content="2200.png">
+<link rel="icon" href="2200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12103A;
+    --lime:#CCFF00;
+    --lime2:#B8EA00;
+    --pink:#FF3D7F;
+    --mint:#AEE8BA;
+    --paper:#FFFFFF;
+    --err:#B0123F;
+    --focus:#12103A;
+    --display:'Pixelify Sans','Courier New',monospace;
+    --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;
+    background:conic-gradient(var(--lime) 25%,var(--lime2) 0 50%,var(--lime) 0 75%,var(--lime2) 0) 0 0/48px 48px;
+    background-color:var(--lime);
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Buttons */
+  .btn{
+    display:inline-block;font:700 1rem/1 var(--body);text-decoration:none;cursor:pointer;
+    background:var(--pink);color:var(--ink);border:3px solid var(--ink);
+    padding:.9rem 1.3rem;box-shadow:4px 4px 0 var(--ink);
+  }
+  .btn:hover{background:#ff5a93}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+  .btn.ghost{background:#fff}
+  .btn.ghost:hover{background:var(--mint)}
+  .btn.small{padding:.6rem .9rem;font-size:.9rem;white-space:nowrap}
+  .btn[disabled]{opacity:.6;cursor:wait}
+
+  /* Header */
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+  .mark{font:700 1.6rem/1 var(--display);text-decoration:none;letter-spacing:.02em}
+
+  /* Hero */
+  .hero{padding:48px 0 40px}
+  h1{
+    margin:0 0 18px;font:700 clamp(3.6rem,13vw,8rem)/.95 var(--display);
+    text-shadow:5px 5px 0 #fff;letter-spacing:.01em;
+  }
+  .lead{max-width:46ch;font-size:1.2rem;margin:0 0 28px}
+  .actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+  .facts{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0}
+  .facts div{background:var(--ink);color:#fff;padding:10px 16px;border:3px solid var(--ink);min-width:150px}
+  .facts dt{font-size:.85rem;opacity:.8}
+  .facts dd{margin:0;font:600 1.35rem/1.2 var(--display)}
+
+  /* Character strip */
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:0;list-style:none}
+  .strip img{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid var(--ink);image-rendering:pixelated;background:var(--ink)}
+  @media (min-width:900px){.strip{grid-template-columns:repeat(10,1fr)}}
+
+  /* Panels */
+  main section{padding:56px 0 0}
+  .panel{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px}
+  h2{margin:0 0 6px;font:700 clamp(1.9rem,5vw,2.8rem)/1.1 var(--display)}
+  .sub{margin:0 0 24px;max-width:56ch}
+
+  /* Quests */
+  .quests{list-style:none;margin:0 0 28px;padding:0;counter-reset:q;border-top:3px solid var(--ink)}
+  .quest{
+    counter-increment:q;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;
+    padding:16px 0;border-bottom:3px solid var(--ink);
+  }
+  .quest::before{content:counter(q);font:700 1.8rem/1 var(--display);grid-row:span 2;width:2rem}
+  .quest strong{display:block}
+  .quest span{display:block;font-size:.95rem}
+  .quest .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;grid-column:2}
+  .done{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+  .done input{width:22px;height:22px;accent-color:var(--pink);margin:0}
+
+  /* Form */
+  .field{margin-bottom:18px}
+  label.l{display:block;font-weight:700;margin-bottom:6px}
+  .hint{display:block;font-size:.9rem;margin-top:5px}
+  input[type=text],input[type=password]{
+    width:100%;font:500 1rem var(--body);color:var(--ink);background:#fff;
+    border:3px solid var(--ink);padding:.8rem .9rem;border-radius:0;
+  }
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .err{color:var(--err);font-weight:700;margin:0 0 16px;min-height:1.6em}
+  .success{background:var(--mint);border:3px solid var(--ink);padding:22px}
+  .success h3{margin:0 0 8px;font:700 1.8rem/1.1 var(--display)}
+  .success p{margin:0 0 8px}
+
+  /* Admin */
+  .tools{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+  .tools input{flex:1 1 220px;width:auto}
+  .tablewrap{overflow-x:auto;border:3px solid var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:.9rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+  th{background:var(--mint)}
+  td a{color:#1620A8}
+  td button{font:700 .85rem var(--body);cursor:pointer;background:#fff;border:2px solid var(--ink);padding:4px 8px}
+
+  footer{padding:56px 0 40px}
+  footer p{margin:0;font-size:.95rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Gowaks</a>
+    <a class="btn ghost small" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">@GowaksHQ on X</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Gowaks</h1>
+      <p class="lead">2,222 pixel characters, one free mint on Robinhood Chain. Finish four quests on X, drop your wallet, and you’re on the whitelist.</p>
+      <div class="actions">
+        <a class="btn" href="#apply">Apply for whitelist</a>
+        <a class="btn ghost" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">Follow on X</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Supply</dt><dd>2,222</dd></div>
+        <div><dt>Mint price</dt><dd>Free</dd></div>
+        <div><dt>Network</dt><dd>Robinhood Chain</dd></div>
+      </dl>
+    </div>
+
+    <ul class="strip" aria-label="Sample Gowaks characters">
+      <li><img src="2212.png" width="500" height="500" alt="Gowaks #2212, a brown character in a purple hat" loading="lazy"></li>
+      <li><img src="2214.png" width="500" height="500" alt="Gowaks #2214, a character with green hair and blue overalls" loading="lazy"></li>
+      <li><img src="2208.png" width="500" height="500" alt="Gowaks #2208, a character with fox ears on a blue checker background" loading="lazy"></li>
+      <li><img src="2210.png" width="500" height="500" alt="Gowaks #2210, a blue skeleton in a wizard hat" loading="lazy"></li>
+      <li><img src="2211.png" width="500" height="500" alt="Gowaks #2211, a green skull smoking a cigarette" loading="lazy"></li>
+      <li><img src="2213.png" width="500" height="500" alt="Gowaks #2213, a character in a red strawberry hood" loading="lazy"></li>
+      <li><img src="2200.png" width="500" height="500" alt="Gowaks #2200, a character with sunglasses on a rainbow background" loading="lazy"></li>
+      <li><img src="2205.png" width="500" height="500" alt="Gowaks #2205, a character with a pink mohawk and a pipe" loading="lazy"></li>
+      <li><img src="2204.png" width="500" height="500" alt="Gowaks #2204, a grey robot with long hair on a lilac background" loading="lazy"></li>
+      <li><img src="2203.png" width="500" height="500" alt="Gowaks #2203, a blue-faced character in a rasta hat" loading="lazy"></li>
+    </ul>
+
+    <section id="apply">
+      <div class="panel">
+        <h2>Apply for whitelist</h2>
+        <p class="sub">Do all four quests, tick them off, then submit your X username and wallet. One application per X account and per wallet.</p>
+
+        <div id="formArea">
+          <form id="form" novalidate>
+            <ol class="quests">
+              <li class="quest">
+                <div><strong>Follow @GowaksHQ</strong><span>Follow the official account on X.</span></div>
+                <div class="row">
+                  <a class="btn small" data-quest="follow" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">Follow on X</a>
+                  <label class="done"><input type="checkbox" name="q"> Done</label>
+                </div>
+              </li>
+              <li class="quest">
+                <div><strong>Retweet the pinned post</strong><span>Repost it on your own timeline.</span></div>
+                <div class="row">
+                  <a class="btn small" data-quest="rt" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">Retweet</a>
+                  <label class="done"><input type="checkbox" name="q"> Done</label>
+                </div>
+              </li>
+              <li class="quest">
+                <div><strong>Like the pinned post</strong><span>Tap the heart on the same post.</span></div>
+                <div class="row">
+                  <a class="btn small" data-quest="like" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">Like</a>
+                  <label class="done"><input type="checkbox" name="q"> Done</label>
+                </div>
+              </li>
+              <li class="quest">
+                <div><strong>Comment on the pinned post</strong><span>Write a comment, then copy its link for the form below.</span></div>
+                <div class="row">
+                  <a class="btn small" data-quest="comment" href="https://x.com/GowaksHQ" target="_blank" rel="noopener">Open post</a>
+                  <label class="done"><input type="checkbox" name="q"> Done</label>
+                </div>
+              </li>
+            </ol>
+
+            <div class="field">
+              <label class="l" for="x">Your X username</label>
+              <input type="text" id="x" name="x" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="16">
+            </div>
+            <div class="field">
+              <label class="l" for="wallet">Wallet address</label>
+              <input type="text" id="wallet" name="wallet" placeholder="0x…" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="42">
+              <span class="hint">An EVM address that works on Robinhood Chain. Double-check it, you can’t edit it later.</span>
+            </div>
+            <div class="field">
+              <label class="l" for="comment">Link to your comment</label>
+              <input type="text" id="comment" name="comment" placeholder="https://x.com/yourname/status/…" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="hint">On your comment, tap Share, then Copy link.</span>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn" type="submit" id="submit">Submit application</button>
+          </form>
+        </div>
+
+        <div class="success" id="success" hidden>
+          <h3>You’re on the list</h3>
+          <p id="successWallet"></p>
+          <p>We check every application against the quests. Keep your follow, retweet, like and comment up until the whitelist is final.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" hidden>
+      <div class="panel">
+        <h2>Admin</h2>
+        <p class="sub">Enter your admin key to see everyone who applied.</p>
+        <div class="tools">
+          <input type="password" id="key" placeholder="Admin key" autocomplete="off" aria-label="Admin key">
+          <button class="btn small" type="button" id="load">Load applications</button>
+        </div>
+        <p class="err" id="adminErr" role="alert"></p>
+        <div class="tools" id="adminTools" hidden>
+          <button class="btn small ghost" type="button" id="csv">Download CSV</button>
+          <button class="btn small ghost" type="button" id="copy">Copy wallets</button>
+          <strong id="count" style="align-self:center"></strong>
+        </div>
+        <div class="tablewrap" id="tableWrap" hidden>
+          <table>
+            <thead><tr><th>No</th><th>X</th><th>Wallet</th><th>Comment</th><th>Applied</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Gowaks, 2,222 characters on Robinhood Chain. Updates on <a href="https://x.com/GowaksHQ" target="_blank" rel="noopener">@GowaksHQ</a>.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Settings ===== */
+const CONFIG = {
+  X_HANDLE: 'GowaksHQ',
+  // Paste the link of the pinned post here, e.g. 'https://x.com/GowaksHQ/status/1234567890'
+  // Retweet, Like and Comment buttons then open the right post directly.
+  TWEET_URL: 'https://x.com/GowaksHQ/status/2132978580921680309'
+};
+
+const $ = (s) => document.querySelector(s);
+const WALLET = /^0x[a-fA-F0-9]{40}$/;
+const HANDLE = /^[A-Za-z0-9_]{1,15}$/;
+const STATUS = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+/;
+
+/* ===== Quest links ===== */
+(function () {
+  const id = (CONFIG.TWEET_URL.match(/status\/(\d+)/) || [])[1];
+  const profile = 'https://x.com/' + CONFIG.X_HANDLE;
+  const links = {
+    follow: 'https://x.com/intent/follow?screen_name=' + CONFIG.X_HANDLE,
+    rt: id ? 'https://x.com/intent/retweet?tweet_id=' + id : profile,
+    like: id ? 'https://x.com/intent/like?tweet_id=' + id : profile,
+    comment: id ? 'https://x.com/' + CONFIG.X_HANDLE + '/status/' + id : profile
+  };
+  document.querySelectorAll('[data-quest]').forEach((a) => { a.href = links[a.dataset.quest]; });
+})();
+
+/* ===== Apply form ===== */
+const form = $('#form'), err = $('#err'), btn = $('#submit');
+
+function showDone(wallet) {
+  $('#formArea').hidden = true;
+  $('#successWallet').textContent = 'Wallet ' + wallet.slice(0, 6) + '…' + wallet.slice(-4) + ' is registered.';
+  $('#success').hidden = false;
+}
+try {
+  const saved = localStorage.getItem('gowaks_applied');
+  if (saved) showDone(saved);
+} catch (e) {}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.textContent = '';
+  const x = form.x.value.trim().replace(/^@/, '');
+  const wallet = form.wallet.value.trim();
+  const comment = form.comment.value.trim();
+
+  if (![...form.querySelectorAll('input[name=q]')].every((c) => c.checked)) {
+    err.textContent = 'Finish all four quests and tick each one.'; return;
+  }
+  if (!HANDLE.test(x)) { err.textContent = 'Enter a valid X username.'; form.x.focus(); return; }
+  if (!WALLET.test(wallet)) { err.textContent = 'Enter a valid wallet address (0x…, 42 characters).'; form.wallet.focus(); return; }
+  if (!STATUS.test(comment)) { err.textContent = 'Paste the link to your comment on X.'; form.comment.focus(); return; }
+
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  try {
+    const r = await fetch('/api/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ x, wallet, comment, website: form.website.value })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+    try { localStorage.setItem('gowaks_applied', wallet); } catch (e2) {}
+    showDone(wallet);
+  } catch (ex) {
+    err.textContent = ex.message;
+    btn.disabled = false; btn.textContent = 'Submit application';
+  }
+});
+
+/* ===== Admin (open the site with #admin at the end of the URL) ===== */
+let adminRows = [];
+function route() {
+  const sec = $('#admin');
+  sec.hidden = location.hash !== '#admin';
+  if (!sec.hidden) sec.scrollIntoView();
+}
+window.addEventListener('hashchange', route);
+route();
+
+function td(text) { const c = document.createElement('td'); c.textContent = text; return c; }
+
+function renderAdmin() {
+  const body = $('#rows');
+  body.textContent = '';
+  adminRows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.appendChild(td(i + 1));
+    tr.appendChild(td('@' + r.x));
+    tr.appendChild(td(r.wallet));
+    const c = document.createElement('td');
+    const a = document.createElement('a');
+    a.href = r.comment; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open';
+    c.appendChild(a); tr.appendChild(c);
+    tr.appendChild(td(new Date(r.at).toLocaleString()));
+    const d = document.createElement('td');
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Remove';
+    b.addEventListener('click', () => removeRow(r));
+    d.appendChild(b); tr.appendChild(d);
+    body.appendChild(tr);
+  });
+  $('#count').textContent = adminRows.length + ' applications';
+  $('#adminTools').hidden = false;
+  $('#tableWrap').hidden = false;
+}
+
+async function loadAdmin() {
+  const aerr = $('#adminErr');
+  aerr.textContent = '';
+  try {
+    const r = await fetch('/api/admin', { headers: { 'x-admin-key': $('#key').value } });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Could not load applications.');
+    adminRows = data.rows;
+    renderAdmin();
+  } catch (ex) { aerr.textContent = ex.message; }
+}
+
+async function removeRow(r) {
+  if (!confirm('Remove @' + r.x + ' from the list?')) return;
+  const res = await fetch('/api/admin?wallet=' + encodeURIComponent(r.wallet), {
+    method: 'DELETE', headers: { 'x-admin-key': $('#key').value }
+  });
+  if (res.ok) loadAdmin(); else $('#adminErr').textContent = 'Could not remove that entry.';
+}
+
+$('#load').addEventListener('click', loadAdmin);
+$('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadAdmin(); });
+
+$('#csv').addEventListener('click', async () => {
+  const r = await fetch('/api/admin?format=csv', { headers: { 'x-admin-key': $('#key').value } });
+  if (!r.ok) { $('#adminErr').textContent = 'Could not download the CSV.'; return; }
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = 'gowaks-whitelist.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+$('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(adminRows.map((r) => r.wallet).join('\n'));
+    $('#count').textContent = adminRows.length + ' wallets copied';
+  } catch (e) { $('#adminErr').textContent = 'Copy failed. Use the CSV instead.'; }
+});
+</script>
+</body>
+</html>
